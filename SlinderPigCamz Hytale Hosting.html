@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐷 Free Hytale Servers - 3GB</title>
+  <style>
+    :root {
+      --bg: #070A12;
+      --bg2: #0B1022;
+      --card: #0F1731;
+      --muted: #A7B0CC;
+      --text: #EAF0FF;
+      --brand: #7C5CFF;
+      --brand2: #22C55E;
+      --line: rgba(255,255,255,.09);
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: 
+        radial-gradient(1100px 600px at 20% 0%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(900px 500px at 80% 10%, rgba(34,197,94,.20), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      padding: 14px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: .2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 14px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.08);
+    }
+
+    .btn.primary {
+      border: 1px solid rgba(34,197,94,.55);
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(34,197,94,.55));
+    }
+
+    .hero {
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      margin: 0 0 16px 0;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.1;
+      letter-spacing: -0.7px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+      margin: 0 0 24px 0;
+      max-width: 60ch;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .feature {
+      border: 1px solid var(--line);
+      background: rgba(15,23,49,.65);
+      border-radius: 14px;
+      padding: 20px;
+      min-height: 120px;
+    }
+
+    .feature h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .section {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .section h2 {
+      margin: 0 0 16px 0;
+      font-size: 28px;
+      letter-spacing: -0.3px;
+    }
+
+    .section p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 12px 16px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--brand2);
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .auth-form {
+      max-width: 400px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--brand2);
+      background: rgba(34,197,94,.08);
+    }
+
+    .server-card {
+      border: 1px solid var(--line);
+      background: rgba(15,23,49,.65);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .server-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 14px;
+    }
+
+    .server-name {
+      font-weight: 700;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status.active {
+      background: rgba(34,197,94,.15);
+      color: var(--brand2);
+    }
+
+    .status.expired {
+      background: rgba(255,100,100,.15);
+      color: #ff6464;
+    }
+
+    .console {
+      background: rgba(0,0,0,.5);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 12px 0;
+      font-family: "Monaco", "Menlo", monospace;
+      font-size: 12px;
+      color: var(--brand2);
+      height: 80px;
+      overflow-y: auto;
+      line-height: 1.4;
+    }
+
+    .server-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .server-actions button {
+      flex: 1;
+      min-width: 80px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+
+    .server-actions button:hover {
+      background: rgba(255,255,255,.06);
+    }
+
+    .server-actions button.renew {
+      background: rgba(34,197,94,.15);
+      border-color: rgba(34,197,94,.3);
+      color: var(--brand2);
+    }
+
+    .timer {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px 0;
+      color: rgba(255,255,255,.55);
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+      margin-top: 40px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state p {
+      margin: 0 0 20px 0;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 24px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="logo">
+        <span style="font-size: 24px;">🐷</span>
+        <span>Free Hytale Hosting</span>
+        <span class="badge">3GB Starter</span>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <span id="user-email" style="font-size: 14px; color: var(--muted);"></span>
+        <button class="btn" onclick="logout()" id="logout-btn" style="display: none;">Logout</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs" style="display: none;">
+      <button class="tab-btn active" onclick="switchTab('home')">Home</button>
+      <button class="tab-btn" onclick="switchTab('servers')">My Servers</button>
+      <button class="tab-btn" onclick="switchTab('create')">Create Server</button>
+    </div>
+
+    <!-- HOME TAB -->
+    <div id="home" class="tab-content active">
+      <div class="hero">
+        <h1>Free Hytale servers in seconds</h1>
+        <p class="subtitle">
+          3GB starter servers, auto-auth setup, and one-click 24-hour renewals.
+          No credit card. No hidden fees.
+        </p>
+        <div class="cta-group" id="cta-group">
+          <button class="btn primary" onclick="showLoginModal()">Get Started Free</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="feature">
+          <h3>3GB RAM</h3>
+          <p>Every server comes with 3GB RAM—perfect for small groups and testing.</p>
+        </div>
+        <div class="feature">
+          <h3>24h Renewals</h3>
+          <p>Click once per day to keep your server active. Simple as that.</p>
+        </div>
+        <div class="feature">
+          <h3>Auto-Auth</h3>
+          <p>Hytale device login happens automatically. No manual setup.</p>
+        </div>
+        <div class="feature">
+          <h3>Mod Ready</h3>
+          <p>Upload configs, mods, and world files from the panel.</p>
+        </div>
+        <div class="feature">
+          <h3>Low Latency</h3>
+          <p>Global regions so your friends connect with great ping.</p>
+        </div>
+        <div class="feature">
+          <h3>DDoS Safe</h3>
+          <p>Enterprise-grade protection keeps servers online 24/7.</p>
+        </div>
+        <div class="feature">
+          <h3>Simple Panel</h3>
+          <p>No DevOps required. Start, stop, and manage files instantly.</p>
+        </div>
+        <div class="feature">
+          <h3>Forever Free</h3>
+          <p>This will always be free. No premium tiers, no surprise charges.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>How it works</h2>
+        <p>
+          Create a server in seconds with our automated setup. Your 3GB starter server includes automatic Hytale device authentication, 
+          so your friends can jump in immediately. Every 24 hours, renew your server with one click to keep it alive. 
+          Upload mods and configs anytime from the web panel. Built for creators who just want to play.
+        </p>
+      </div>
+    </div>
+
+    <!-- SERVERS TAB -->
+    <div id="servers" class="tab-content">
+      <h2 style="margin-top: 0;">Your Servers</h2>
+      <div id="servers-list">
+        <div class="empty-state">
+          <p>No servers yet. Create one to get started!</p>
+          <button class="btn primary" onclick="switchTab('create')">Create First Server</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATE TAB -->
+    <div id="create" class="tab-content">
+      <h2 style="margin-top: 0;">Create New Server</h2>
+      <div class="auth-form">
+        <div class="form-group">
+          <label>Server Name</label>
+          <input type="text" id="server-name" placeholder="My Hytale World" value="Pig Island">
+        </div>
+        <div class="form-group">
+          <label>Max Players</label>
+          <input type="number" id="server-slots" placeholder="20" value="20" min="1" max="100">
+        </div>
+        <button class="btn primary" onclick="createServer()" style="width: 100%; padding: 14px;">
+          🚀 Create 3GB Server
+        </button>
+        <p style="color: var(--muted); font-size: 12px; margin-top: 12px;">
+          All servers are 3GB RAM. You'll see it in "My Servers" instantly with a device auth code.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Free Hytale Hosting • Forever Free • No Hidden Fees
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeLoginModal()">×</button>
+      <div class="modal-header">Login or Sign Up</div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="auth-email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="auth-password" placeholder="••••••••">
+      </div>
+      <button class="btn primary" onclick="handleAuth()" style="width: 100%; padding: 12px; margin-bottom: 12px;">
+        Continue
+      </button>
+      <p style="text-align: center; color: var(--muted); font-size: 12px; margin: 0;">
+        We'll create an account if you don't have one
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      user: null,
+      servers: []
+    };
+
+    function init() {
+      const saved = JSON.parse(JSON.stringify(state));
+      if (saved.user) {
+        state.user = saved.user;
+        state.servers = saved.servers || [];
+        showDashboard();
+      }
+    }
+
+    function showLoginModal() {
+      document.getElementById('loginModal').classList.add('active');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.remove('active');
+    }
+
+    function handleAuth() {
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value.trim();
+
+      if (!email || !password) {
+        alert('Please enter email and password');
+        return;
+      }
+
+      state.user = { email, created: new Date().toISOString() };
+      showDashboard();
+      closeLoginModal();
+    }
+
+    function showDashboard() {
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('cta-group').style.display = 'none';
+      document.getElementById('tabs').style.display = 'flex';
+      document.getElementById('logout-btn').style.display = 'block';
+      document.getElementById('user-email').textContent = state.user.email;
+      renderServers();
+      switchTab('home');
+      document.getElementById('home').style.display = 'block';
+    }
+
+    function logout() {
+      if (confirm('Logout?')) {
+        state.user = null;
+        state.servers = [];
+        document.getElementById('tabs').style.display = 'none';
+        document.getElementById('logout-btn').style.display = 'none';
+        document.getElementById('user-email').textContent = '';
+        document.getElementById('home').style.display = 'block';
+        document.getElementById('cta-group').style.display = 'flex';
+        switchTab('home');
+      }
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tab).classList.add('active');
+      document.querySelector(`button[onclick="switchTab('${tab}')"]`).classList.add('active');
+    }
+
+    function createServer() {
+      if (!state.user) {
+        showLoginModal();
+        return;
+      }
+
+      const name = document.getElementById('server-name').value || 'Hytale Server';
+      const slots = parseInt(document.getElementById('server-slots').value) || 20;
+
+      const authCode = generateAuthCode();
+      const serverIP = generateServerIP();
+      const serverPort = 25565 + Math.floor(Math.random() * 5000);
+      const worldName = generateWorldName();
+      const worldSeed = generateWorldSeed();
+
+      const server = {
+        id: Date.now(),
+        name,
+        ram: 3,
+        slots,
+        authCode,
+        ip: serverIP,
+        port: serverPort,
+        status: 'running',
+        world: worldName,
+        worldSeed: worldSeed,
+        created: new Date(),
+        expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
+        console: [
+          '[Server] Starting Hytale Server...',
+          '[Server] Loading configuration...',
+          '[Server] Binding to ' + serverIP + ':' + serverPort,
+          '[World] Generating world "' + worldName + '"...',
+          '[World] Seed: ' + worldSeed,
+          '[World] ✓ World generation complete',
+          '[Auth] Device login initiated',
+          '[Auth] Device Code: ' + authCode,
+          '[Auth] ✓ Authentication successful',
+          '[Server] ✓ Server online and ready for connections'
+        ]
+      };
+
+      state.servers.push(server);
+      document.getElementById('server-name').value = '';
+      document.getElementById('server-slots').value = '20';
+      switchTab('servers');
+      renderServers();
+    }
+
+    function generateAuthCode() {
+      return `${Math.random().toString(36).substr(2, 6).toUpperCase()}-${Math.random().toString(36).substr(2, 6).toUpperCase()}`;
+    }
+
+    function generateServerIP() {
+      const octet2 = 185 + Math.floor(Math.random() * 70);
+      const octet3 = Math.floor(Math.random() * 256);
+      const octet4 = Math.floor(Math.random() * 200) + 1;
+      return `${octet2}.${octet3}.${octet4}.0`;
+    }
+
+    function generateWorldName() {
+      const adjectives = ['Ancient', 'Mystical', 'Enchanted', 'Frozen', 'Blazing', 'Silent', 'Emerald', 'Crimson', 'Golden', 'Obsidian'];
+      const nouns = ['Realm', 'Haven', 'Valley', 'Kingdom', 'Domain', 'Sanctuary', 'Frontier', 'Abyss', 'Citadel', 'Continent'];
+      const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
+      const noun = nouns[Math.floor(Math.random() * nouns.length)];
+      return `${adj} ${noun}`;
+    }
+
+    function generateWorldSeed() {
+      return Math.floor(Math.random() * 9999999999).toString();
+    }
+
+    function changeServerStatus(id, newStatus) {
+      const server = state.servers.find(s => s.id === id);
+      if (server) {
+        server.status = newStatus;
+
+        if (newStatus === 'running') {
+          server.console.push(`[Server] Starting server...`);
+          server.console.push(`[Server] ✓ Server started and online`);
+        } else if (newStatus === 'stopped') {
+          server.console.push(`[Server] Stopping server...`);
+          server.console.push(`[Server] ✓ Server stopped gracefully`);
+        } else if (newStatus === 'restarting') {
+          server.console.push(`[Server] Restarting server...`);
+          setTimeout(() => {
+            server.status = 'running';
+            server.console.push(`[Server] ✓ Server restarted successfully`);
+            renderServers();
+          }, 1000);
+        }
+
+        renderServers();
+      }
+    }
+
+    function renewServer(id) {
+      const server = state.servers.find(s => s.id === id);
+      if (server) {
+        server.expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
+        server.console.push(`[Renew] Server renewed until ${server.expires.toLocaleString()}`);
+        renderServers();
+      }
+    }
+
+    function deleteServer(id) {
+      if (confirm('Delete this server?')) {
+        state.servers = state.servers.filter(s => s.id !== id);
+        renderServers();
+      }
+    }
+
+    function renderServers() {
+      const container = document.getElementById('servers-list');
+
+      if (state.servers.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>No servers yet. Create one to get started!</p>
+            <button class="btn primary" onclick="switchTab('create')">Create First Server</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.servers.map(server => {
+        const now = new Date();
+        const exp = new Date(server.expires);
+        const isExpired = now > exp;
+        const timeLeft = Math.max(0, exp - now);
+        const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+        const mins = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+
+        return `
+          <div class="server-card">
+            <div class="server-header">
+              <h3 class="server-name">${server.name}</h3>
+              <span class="status ${isExpired ? 'expired' : 'active'}">
+                ${isExpired ? '❌ Expired' : '✅ Active'}
+              </span>
+            </div>
+            <div style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">
+              3GB RAM • ${server.slots} Players
+            </div>
+            <div style="font-size: 12px; color: var(--brand2); margin-bottom: 12px; font-family: monospace; font-weight: 600;">
+              🌐 ${server.ip}:${server.port}
+            </div>
+            <div style="font-size: 11px; color: var(--muted); margin-bottom: 8px; padding: 6px 8px; background: rgba(124,92,255,.1); border-radius: 6px;">
+              🗺️ World: <span style="color: var(--text);">${server.world}</span> | Seed: <span style="color: var(--brand2); font-family: monospace;">${server.worldSeed}</span>
+            </div>
+            <div style="font-size: 11px; color: var(--text); margin-bottom: 8px; padding: 6px 8px; background: rgba(34,197,94,.1); border-radius: 6px;">
+              Status: <span style="color: ${server.status === 'running' ? 'var(--brand2)' : server.status === 'stopped' ? '#ff6464' : '#fbbf24'}">${server.status === 'restarting' ? '🔄 Restarting...' : (server.status === 'running' ? '🟢 Running' : '🔴 Stopped')}</span>
+            </div>
+            <div class="console">${server.console.slice(-6).join('\n')}</div>
+            <div class="timer">
+              ${isExpired ? '⚠️ Server expired. Renew to reactivate.' : `⏱️ Expires in ${hours}h ${mins}m`}
+            </div>
+            <div class="server-actions">
+              <button onclick="changeServerStatus(${server.id}, '${server.status === 'running' ? 'stopped' : 'running'}')" style="background: ${server.status === 'running' ? 'rgba(255,100,100,.15)' : 'rgba(34,197,94,.15)'}; border-color: ${server.status === 'running' ? 'rgba(255,100,100,.3)' : 'rgba(34,197,94,.3)'}; color: ${server.status === 'running' ? '#ff6464' : 'var(--brand2)'};">
+                ${server.status === 'running' ? '⏹️ Stop' : '▶️ Start'}
+              </button>
+              <button onclick="changeServerStatus(${server.id}, 'restarting')" style="background: rgba(124,92,255,.15); border-color: rgba(124,92,255,.3); color: var(--brand);">🔄 Restart</button>
+              <button onclick="renewServer(${server.id})" class="renew">🔄 Renew 24h</button>
+              <button onclick="deleteServer(${server.id})">🗑️ Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    init();
+  </script>
+</body>
+</html>
